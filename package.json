@@ -2,7 +2,7 @@
   "name": "redtrace",
   "version": "0.1.0",
   "private": false,
-  "description": "Local-first personal engineering companion for Redmine.",
+  "description": "Local-first sidebar and dashboard companion for Redmine issues.",
   "scripts": {
     "dev": "wxt",
     "build": "wxt build",

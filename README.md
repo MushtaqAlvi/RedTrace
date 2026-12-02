@@ -5,55 +5,41 @@
 </p>
 
 <p align="center">
-  A local-first personal engineering companion for <a href="https://www.redmine.org/">Redmine</a>.<br/>
-  Track private work, technical notes, environments, and deliveries without changing your Redmine server.
+  A local-first sidebar and dashboard companion for <a href="https://www.redmine.org/">Redmine</a> issues.
 </p>
 
-<p align="center">
-  <a href="https://github.com/MushtaqAlvi/RedTrace">GitHub</a> ·
-  <a href="https://github.com/MushtaqAlvi/RedTrace/issues">Report a bug</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+## What it does
 
-## Why RedTrace?
+RedTrace gives any Redmine user a private workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides an across-issue view and portable exports.
 
-RedTrace adds a private, browser-local work layer to the Redmine portal you already use. It is designed for teams managing investigations, environments, personal notes, and delivery history across multiple client portals.
+- **Native browser sidebar** — Chrome/Edge use the Side Panel; Firefox uses its Sidebar. RedTrace does not add an in-page panel or change Redmine HTML.
+- **Issue-aware** — reads only the issue details already visible in the current Redmine tab, including its ID, subject, project, and Redmine status.
+- **Universal workflow** — use simple statuses (`To do`, `In progress`, `Blocked`, and `Done`), notes, and activity entries for any type of work.
+- **Local by default** — personal data is stored in the browser's extension-local IndexedDB and is never posted to Redmine.
+- **Dashboard and exports** — open the full dashboard from the sidebar, search tracked issues, and export JSON or Excel backups.
 
-- **Local by default** — personal records are stored in IndexedDB in your browser profile.
-- **Respectful integration** — uses the Redmine page DOM and never bypasses Redmine permissions.
-- **No accidental updates** — personal notes and work logs are not posted to Redmine.
-- **Multi-portal safe** — ticket identity includes both the portal URL and Redmine issue ID.
-- **Portable data** — export JSON backups and Excel workbooks from the dashboard.
+## Privacy and permissions
 
-## Features
+RedTrace does not collect passwords, cookies, Redmine API keys, or telemetry. It never submits notes, activities, or status changes to Redmine.
 
-- Automatic detection of Redmine `/issues/:id` pages.
-- In-page personal ticket panel with independent status, private notes, work logs, environments, savelist summaries, and delivery summaries.
-- Full dashboard with real local statistics, ticket search, notes, work logs, environment records, backup/restore, and Excel export.
-- Versioned Dexie/IndexedDB data model for tickets, notes, work logs, savelists, revisions, deliveries, and rejections.
-- Chrome/Edge Manifest V3 build and a Firefox-compatible build.
+The extension uses a lightweight content script only to read the visible information on Redmine issue pages; it does not render, insert, or modify page HTML. Your local data is protected by your browser profile and device. JSON and Excel exports are plaintext, so store them securely.
 
-## Privacy and security
+## Use it
 
-RedTrace does not collect passwords, cookies, Redmine API keys, or telemetry. It does not transmit ticket data to an external service. Browser-local data is protected only as well as the browser profile and device; use approved encrypted storage when sharing JSON or Excel exports.
+1. Open a Redmine issue (`/issues/:id`) in a browser tab.
+2. Click the RedTrace extension button to open the browser sidebar.
+3. Add notes or activity and optionally open the full dashboard from the sidebar.
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting and the security boundary.
-
-## Quick start
-
-```powershell
-npm install
-npm run dev
-```
-
-Open a Redmine issue in the browser started by WXT. RedTrace reads only information visible to your authenticated Redmine user.
+If the current tab is not a Redmine issue, the sidebar shows a short explanation and a dashboard link.
 
 ## Build and install
 
-Run the test suite before distributing a build:
+Install dependencies and run checks:
 
 ```powershell
+npm install
+npx wxt prepare
+npx tsc --noEmit
 npm run test
 ```
 
@@ -83,45 +69,32 @@ The Chrome/Edge and Firefox folders use different manifest formats; do not load 
 
 ## Continuous integration and releases
 
-GitHub Actions verifies every pull request and every push to `main`. It type-checks, tests, packages both browser targets, and retains the Chrome and Firefox ZIPs as workflow artifacts for 14 days.
+GitHub Actions validates every pull request and push to `main`. It prepares WXT's generated TypeScript configuration, type-checks, tests, packages Chrome and Firefox builds, and retains their ZIPs as workflow artifacts for 14 days.
 
-To publish a release, update the package version and [CHANGELOG.md](CHANGELOG.md), then create a matching version tag:
+To publish a GitHub Release, update the version and [CHANGELOG.md](CHANGELOG.md), then push a matching tag:
 
 ```powershell
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The release workflow validates the tag against `package.json`, builds both packages, and creates or updates the GitHub Release with the Chrome and Firefox ZIPs attached.
-
-## Development
-
-```powershell
-npm run dev
-npm run test:watch
-```
-
-The extension source lives in `entrypoints/`, shared UI components live in `components/`, and the local persistence and Redmine extraction layers live in `utils/`.
+The release workflow builds both browser packages and attaches them to the GitHub Release.
 
 ## Project structure
 
 | Path | Purpose |
 | --- | --- |
-| `entrypoints/` | WXT background, content, and dashboard entrypoints |
-| `components/` | Reusable React UI |
-| `utils/db.ts` | Versioned Dexie schema and local data stores |
-| `utils/redmine.ts` | Defensive DOM extraction for Redmine issues |
-| `public/icons/` | Extension icons at browser-required sizes |
+| `entrypoints/sidepanel/` | Cross-browser native sidebar UI |
+| `entrypoints/content.tsx` | Read-only Redmine issue detector; no UI injection |
+| `entrypoints/dashboard/` | Separate full-page dashboard |
+| `entrypoints/background.ts` | Browser sidebar activation and issue hand-off |
+| `utils/` | IndexedDB, backup/export, and defensive Redmine extraction |
 | `tests/` | Automated tests and DOM fixtures |
 
 ## Contributing
 
-Contributions, ideas, and bug reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security reports, do not open a public issue; follow [SECURITY.md](SECURITY.md).
+Contributions and bug reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-RedTrace is released under the [MIT License](LICENSE).
-
-## Credits
-
-Created and maintained by [Saqlaindev](https://github.com/MushtaqAlvi). RedTrace is an independent open-source project and is not affiliated with Redmine.
+RedTrace is released under the [MIT License](LICENSE). It is an independent open-source project and is not affiliated with Redmine.

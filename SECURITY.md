@@ -8,7 +8,7 @@ Security fixes are applied to the latest version on the `main` branch.
 
 Do not report security vulnerabilities in public GitHub issues. Email [contact@saqlaindev.com](mailto:contact@saqlaindev.com) with a concise reproduction, impact assessment, and any suggested mitigation.
 
-Please allow reasonable time for acknowledgement and investigation before public disclosure. Reports involving browser permissions, local-data exposure, DOM injection, import/backup handling, or Redmine integration are especially welcome.
+Please allow reasonable time for acknowledgement and investigation before public disclosure. Reports involving browser permissions, local-data exposure, page-access handling, import/backup handling, or Redmine integration are especially welcome.
 
 ## Security boundaries
 

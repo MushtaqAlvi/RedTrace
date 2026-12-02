@@ -3,7 +3,7 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   manifest: {
     name: 'RedTrace — Redmine Companion',
-    description: 'Private work tracking, delivery management and notes for Redmine.',
+    description: 'A local-first sidebar for notes and activity on Redmine issues.',
     homepage_url: 'https://github.com/MushtaqAlvi/RedTrace',
     icons: {
       '16': 'icons/redtrace-16.png',
@@ -15,7 +15,7 @@ export default defineConfig({
     permissions: ['storage', 'downloads'],
     optional_host_permissions: ['https://*/*', 'http://*/*'],
     action: {
-      default_title: 'Open RedTrace dashboard',
+      default_title: 'Open RedTrace sidebar',
       default_icon: { '16': 'icons/redtrace-16.png', '32': 'icons/redtrace-32.png', '48': 'icons/redtrace-48.png' },
     },
     browser_specific_settings: {

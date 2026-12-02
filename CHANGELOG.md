@@ -7,13 +7,20 @@ All notable changes to RedTrace are documented here.
 ### Added
 
 - GitHub Actions pipeline that validates, packages, retains, and releases Chrome and Firefox ZIPs.
+- Browser-native RedTrace sidebar: Chrome/Edge Side Panel and Firefox Sidebar.
+- Generic issue notes, activity entries, statuses, dashboard, JSON backup, and Excel export.
+
+### Changed
+
+- Removed the in-page Redmine panel and all environment, delivery, and saved-list features.
+- Reworked the extension as a universal Redmine companion with no company-specific workflow terminology.
 
 ## [0.1.0] - 2026-12-03
 
 ### Added
 
 - WXT-based Chrome/Edge and Firefox extension builds.
-- Local Redmine ticket tracking, notes, work logs, environments, dashboard, backup/restore, and Excel export.
+- Local Redmine issue tracking, notes, activity, dashboard, backup/restore, and Excel export.
 - Professional extension icon set and open-source project documentation.
 
 ### Security
