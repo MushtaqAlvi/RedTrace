@@ -1,0 +1,56 @@
+{
+  "name": "redtrace",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Local-first personal engineering companion for Redmine.",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "build:firefox": "wxt build --browser firefox",
+    "zip:firefox": "wxt zip --browser firefox",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "redmine",
+    "browser-extension",
+    "wxt",
+    "indexeddb",
+    "productivity",
+    "local-first"
+  ],
+  "author": "Saqlaindev <contact@saqlaindev.com>",
+  "homepage": "https://github.com/MushtaqAlvi/RedTrace#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MushtaqAlvi/RedTrace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MushtaqAlvi/RedTrace/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@wxt-dev/browser": "^0.3.9",
+    "@wxt-dev/storage": "^1.4.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "fflate": "^0.8.3",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/chrome": "^0.3.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

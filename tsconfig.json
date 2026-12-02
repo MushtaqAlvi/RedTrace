@@ -1,0 +1,5 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": { "jsx": "react-jsx", "esModuleInterop": true, "types": ["chrome", "vitest/globals"] },
+  "include": ["**/*.ts", "**/*.tsx", "wxt.config.ts", ".wxt/wxt.d.ts"]
+}

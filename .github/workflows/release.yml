@@ -1,0 +1,46 @@
+name: Release browser packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish browser packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify release tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          test "v$VERSION" = "$TAG"
+      - run: npm ci
+      - run: npx wxt prepare
+      - run: npx tsc --noEmit
+      - run: npm run test
+      - run: npm run zip
+      - run: mkdir -p "$RUNNER_TEMP/redtrace-assets" && cp .output/redtrace-*-chrome.zip "$RUNNER_TEMP/redtrace-assets/"
+      - run: npm run zip:firefox
+      - run: cp .output/redtrace-*-firefox.zip "$RUNNER_TEMP/redtrace-assets/"
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP"/redtrace-assets/redtrace-*-chrome.zip "$RUNNER_TEMP"/redtrace-assets/redtrace-*-firefox.zip --clobber
+          else
+            gh release create "$TAG" "$RUNNER_TEMP"/redtrace-assets/redtrace-*-chrome.zip "$RUNNER_TEMP"/redtrace-assets/redtrace-*-firefox.zip --title "RedTrace $TAG" --generate-notes
+          fi

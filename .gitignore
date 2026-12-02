@@ -1,0 +1,35 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+*.log
+npm-debug.log*
+
+# WXT build products and generated development files
+.output/
+.wxt/
+
+# Test and tool caches
+coverage/
+.vitest-cache/
+.vite/
+*.tsbuildinfo
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment and extension signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crx
+*.xpi
+
+# Previous Git metadata retained only while repairing the repository
+.git.previous*/

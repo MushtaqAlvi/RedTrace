@@ -1,0 +1,8 @@
+# Keep the repository portable across Windows, macOS, and Linux.
+* text=auto eol=lf
+
+# Do not apply line-ending conversions to packaged or raster assets.
+*.png binary
+*.zip binary
+*.crx binary
+*.xpi binary
