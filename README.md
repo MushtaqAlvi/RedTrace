@@ -32,6 +32,20 @@ The extension uses a lightweight content script only to read the visible informa
 
 If the current tab is not a Redmine issue, the sidebar shows a short explanation and a dashboard link.
 
+## Screenshots
+
+### Issue sidebar
+
+The browser-native sidebar keeps issue notes, personal status, and activity alongside the Redmine ticket without changing the Redmine page.
+
+![RedTrace sidebar beside a Redmine issue](Screenshots/SidePanel.png)
+
+### Dashboard
+
+The dashboard provides a searchable, cross-issue overview of locally tracked work and export options.
+
+![RedTrace dashboard](Screenshots/Dashboard.png)
+
 ## Build and install
 
 Install dependencies and run checks:
