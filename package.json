@@ -1,6 +1,6 @@
 {
   "name": "redtrace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Local-first Redmine browser extension for private issue notes, status, and activity tracking.",
   "scripts": {

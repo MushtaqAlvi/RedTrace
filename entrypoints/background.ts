@@ -12,17 +12,13 @@ export default defineBackground(() => {
   const firefoxSidebar = (browser as unknown as { sidebarAction?: SidebarActionApi }).sidebarAction;
   const chromiumSidePanel = browser.sidePanel;
 
+  // Chrome and Edge open their native Side Panel directly from the toolbar icon.
   chromiumSidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => undefined);
 
   const toolbarAction = browser.action ?? browser.browserAction;
   toolbarAction?.onClicked.addListener(async () => {
-    if (firefoxSidebar) {
-      await firefoxSidebar.open();
-      return;
-    }
-
-    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-    if (chromiumSidePanel && tab?.windowId != null) await chromiumSidePanel.open({ windowId: tab.windowId });
+    // Firefox does not implement Chrome's Side Panel API, so open its Sidebar.
+    if (firefoxSidebar) await firefoxSidebar.open();
   });
 
   browser.runtime.onMessage.addListener(async (message: RedTraceMessage, sender) => {
