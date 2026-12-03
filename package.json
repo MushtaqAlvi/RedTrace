@@ -2,7 +2,7 @@
   "name": "redtrace",
   "version": "0.1.0",
   "private": false,
-  "description": "Local-first sidebar and dashboard companion for Redmine issues.",
+  "description": "Local-first Redmine browser extension for private issue notes, status, and activity tracking.",
   "scripts": {
     "dev": "wxt",
     "build": "wxt build",
@@ -15,7 +15,12 @@
   "keywords": [
     "redmine",
     "browser-extension",
+    "chrome-extension",
+    "firefox-addon",
+    "issue-tracking",
+    "project-management",
     "wxt",
+    "typescript",
     "indexeddb",
     "productivity",
     "local-first"

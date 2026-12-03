@@ -1,22 +1,33 @@
-# RedTrace
+# RedTrace: Redmine Browser Extension
 
 <p align="center">
   <img src="public/icons/redtrace-128.png" width="128" alt="RedTrace icon" />
 </p>
 
 <p align="center">
-  A local-first sidebar and dashboard companion for <a href="https://www.redmine.org/">Redmine</a> issues.
+  A local-first <strong>Redmine browser extension</strong> for private issue notes, personal status, and activity tracking in Chrome, Edge, and Firefox.
 </p>
 
-## What it does
+## Private Redmine issue tracking in your browser
 
-RedTrace gives any Redmine user a private workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides an across-issue view and portable exports.
+RedTrace gives Redmine users a private, local-first workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides a searchable, cross-issue view and portable exports.
 
 - **Native browser sidebar** — Chrome/Edge use the Side Panel; Firefox uses its Sidebar. RedTrace does not add an in-page panel or change Redmine HTML.
 - **Issue-aware** — reads only the issue details already visible in the current Redmine tab, including its ID, subject, project, and Redmine status.
 - **Universal workflow** — use simple statuses (`To do`, `In progress`, `Blocked`, and `Done`), notes, and activity entries for any type of work.
 - **Local by default** — personal data is stored in the browser's extension-local IndexedDB and is never posted to Redmine.
 - **Dashboard and exports** — open the full dashboard from the sidebar, search tracked issues, and export JSON or Excel backups.
+
+## Why use RedTrace?
+
+- Keep personal working notes separate from shared Redmine comments and updates.
+- Track your own progress across Redmine issues with clear, local-only statuses and activity history.
+- Use one Redmine companion extension across Chrome, Microsoft Edge, and Firefox.
+- Export your local data whenever you need a portable JSON or Excel backup.
+
+## Is RedTrace a Redmine plugin?
+
+No. RedTrace is a standalone browser extension for Redmine, not a Redmine server plugin. It works beside supported Redmine issue pages and does not require server access, an API key, or changes to your Redmine installation.
 
 ## Privacy and permissions
 
