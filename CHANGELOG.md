@@ -14,6 +14,7 @@ All notable changes to RedTrace are documented here.
 
 - Removed the in-page Redmine panel and all environment, delivery, and saved-list features.
 - Reworked the extension as a universal Redmine companion with no company-specific workflow terminology.
+- Replaced the React UI runtime with safe DOM rendering and aligned Firefox compatibility metadata for AMO validation.
 
 ## [0.1.0] - 2026-12-03
 

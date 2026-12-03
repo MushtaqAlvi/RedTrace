@@ -64,6 +64,7 @@ npm run zip:firefox
 - Unpacked build: `.output/firefox-mv2`
 - Package: `.output/redtrace-0.1.0-firefox.zip`
 - Temporary install: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `.output/firefox-mv2/manifest.json`.
+- Requires Firefox desktop 140 or later; Firefox for Android requires version 142 or later.
 
 The Chrome/Edge and Firefox folders use different manifest formats; do not load one browser's output in the other.
 
