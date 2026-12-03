@@ -316,6 +316,36 @@ button:hover {
   flex: 1;
   min-width: 0;
 }
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.select-all-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.select-all-label input,
+.issue-select-checkbox {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+.selection-count {
+  color: #718096;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.bulk-actions .danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 .results-count {
   min-width: max-content;
   margin: 0;
@@ -331,7 +361,7 @@ button:hover {
 
 .issue-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 12px;
   padding: 15px;
   background: #fff;
@@ -342,6 +372,10 @@ button:hover {
   display: grid;
   gap: 3px;
   min-width: 0;
+}
+.issue-select-checkbox {
+  align-self: start;
+  margin-top: 3px;
 }
 .issue-row-summary strong {
   overflow-wrap: anywhere;
@@ -455,6 +489,12 @@ button:hover {
   color: #627086;
   line-height: 1.55;
 }
+.danger-zone {
+  border-color: #f0b8b8;
+}
+.danger-zone h2 {
+  color: #8e2424;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -527,8 +567,11 @@ button:hover {
   .issue-filter-sticky {
     display: grid;
   }
+  .bulk-actions {
+    justify-content: space-between;
+  }
   .issue-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
   }
   .issue-row > .pill {
     justify-self: start;

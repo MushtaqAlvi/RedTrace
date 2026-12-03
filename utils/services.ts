@@ -1,6 +1,6 @@
 import { db, DEFAULT_SETTINGS } from "./db";
 import { ticketKey, uid } from "./id";
-import { saveWorkspaceSnapshot } from "./persistence";
+import { clearWorkspaceSnapshot, saveWorkspaceSnapshot } from "./persistence";
 import type {
   ExtractedTicket,
   Note,
@@ -131,11 +131,17 @@ export async function changeTicketStatus(
 }
 
 export async function deleteTicket(id: string) {
+  await deleteTickets([id]);
+}
+
+export async function deleteTickets(ids: Iterable<string>) {
+  const ticketIds = [...new Set(ids)];
+  if (!ticketIds.length) return;
   await db.transaction("rw", [db.tickets, db.notes, db.workLogs], async () => {
     await Promise.all([
-      db.tickets.delete(id),
-      db.notes.where("ticketId").equals(id).delete(),
-      db.workLogs.where("ticketId").equals(id).delete(),
+      db.tickets.bulkDelete(ticketIds),
+      db.notes.where("ticketId").anyOf(ticketIds).delete(),
+      db.workLogs.where("ticketId").anyOf(ticketIds).delete(),
     ]);
   });
   await saveWorkspaceSnapshot();
@@ -210,6 +216,11 @@ export async function updateTodo(
 export async function deleteTodo(id: string) {
   await db.todos.delete(id);
   await saveWorkspaceSnapshot();
+}
+
+export async function clearWorkspace() {
+  await Promise.all(db.tables.map((table) => table.clear()));
+  await clearWorkspaceSnapshot();
 }
 
 export async function settings(): Promise<Settings> {

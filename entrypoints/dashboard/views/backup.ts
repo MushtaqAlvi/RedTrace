@@ -1,5 +1,6 @@
 import { el } from "../../../utils/dom";
 import {
+  clearWorkspace,
   exportBackup,
   exportExcel,
   importBackup,
@@ -35,6 +36,14 @@ export function backupView() {
       "redtrace-export.xlsx",
     );
     showToast("Excel export downloaded");
+  };
+  const clearAllData = async () => {
+    const confirmed = window.confirm(
+      "Delete all saved issues, notes, activity, to-dos, settings, and backups from this browser? This cannot be undone.",
+    );
+    if (!confirmed) return;
+    await clearWorkspace();
+    showToast("All local RedTrace data was deleted");
   };
   const input = el("input", {
     type: "file",
@@ -89,6 +98,23 @@ export function backupView() {
         text: "Import a RedTrace backup to merge locally stored issues, notes, activity, and to-do items into this browser profile.",
       }),
       input,
+    ),
+    el(
+      "div",
+      { className: "panel danger-zone" },
+      el("h2", { text: "Clear all extension data" }),
+      el("p", {
+        text: "Permanently remove all saved issues, notes, activity, to-dos, settings, and recovery data from this browser profile.",
+      }),
+      el(
+        "button",
+        {
+          className: "danger-button",
+          type: "button",
+          onClick: () => void clearAllData(),
+        },
+        "Clear all data",
+      ),
     ),
     toast,
   );

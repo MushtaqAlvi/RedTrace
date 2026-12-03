@@ -32,6 +32,12 @@ export async function saveWorkspaceSnapshot() {
   await storage.set({ [SNAPSHOT_KEY]: await readWorkspace() });
 }
 
+export async function clearWorkspaceSnapshot() {
+  const storage = storageArea();
+  if (!storage) return;
+  await storage.remove(SNAPSHOT_KEY);
+}
+
 // IndexedDB normally survives an extension reload. The snapshot is a recovery
 // guard for interrupted upgrades or browser storage repairs within the same ID.
 export async function restoreWorkspaceSnapshot() {

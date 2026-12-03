@@ -37,6 +37,36 @@ describe("dashboard filters", () => {
     );
   });
 
+  it("selects matching issues and enables the bulk delete action", () => {
+    const view = issuesView(
+      [ticket(101, "First issue"), ticket(202, "Second issue")],
+      async () => undefined,
+    );
+    document.body.append(view);
+    const checkboxes = [
+      ...view.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+    ];
+    const selectAll = checkboxes[0]!;
+    const firstIssue = checkboxes[1]!;
+    const bulkDelete = view.querySelector<HTMLButtonElement>(
+      ".bulk-actions .danger-button",
+    )!;
+
+    expect(bulkDelete.disabled).toBe(true);
+    firstIssue.checked = true;
+    firstIssue.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(bulkDelete.disabled).toBe(false);
+    expect(view.querySelector(".selection-count")?.textContent).toBe(
+      "1 selected",
+    );
+
+    selectAll.checked = true;
+    selectAll.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(view.querySelector(".selection-count")?.textContent).toBe(
+      "2 selected",
+    );
+  });
+
   it("filters notes by both note text and saved ticket ID", () => {
     const first = ticket(101, "First issue");
     const second = ticket(202, "Second issue");

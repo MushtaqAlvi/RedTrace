@@ -6,7 +6,9 @@ import {
   addWorkLog,
   createTicket,
   createTodo,
+  clearWorkspace,
   deleteTicket,
+  deleteTickets,
   deleteTodo,
   saveDetectedTicket,
   saveNote,
@@ -27,6 +29,7 @@ beforeEach(async () => {
               extensionStorage.set(key, value),
             );
           },
+          remove: async (key: string) => extensionStorage.delete(key),
         },
       },
     },
@@ -122,6 +125,43 @@ describe("workspace data operations", () => {
     await expect(db.todos.get(todo.id)).resolves.toBeUndefined();
   });
 
+  it("bulk deletes selected issues with their linked notes and activity", async () => {
+    const first = await createTicket({
+      instanceUrl: "https://redmine.example.com",
+      issueId: 201,
+      subject: "First bulk issue",
+      url: "https://redmine.example.com/issues/201",
+      personalStatus: "To do",
+      tags: [],
+    });
+    const second = await createTicket({
+      instanceUrl: "https://redmine.example.com",
+      issueId: 202,
+      subject: "Second bulk issue",
+      url: "https://redmine.example.com/issues/202",
+      personalStatus: "To do",
+      tags: [],
+    });
+    await saveNote(first.id, {
+      body: "Delete with first issue",
+      category: "Note",
+      pinned: false,
+    });
+    await addWorkLog({
+      ticketId: second.id,
+      occurredAt: new Date().toISOString(),
+      activityType: "Work",
+      description: "Delete with second issue",
+      minutes: 5,
+    });
+
+    await deleteTickets([first.id, second.id]);
+
+    await expect(db.tickets.count()).resolves.toBe(0);
+    await expect(db.notes.count()).resolves.toBe(0);
+    await expect(db.workLogs.count()).resolves.toBe(0);
+  });
+
   it("recovers an empty IndexedDB workspace from the extension storage snapshot", async () => {
     const ticket = await saveDetectedTicket({
       instanceUrl: "https://redmine.example.com",
@@ -148,5 +188,29 @@ describe("workspace data operations", () => {
     await expect(
       db.notes.where("ticketId").equals(ticket.id).count(),
     ).resolves.toBe(1);
+  });
+
+  it("clears every local workspace record and its recovery snapshot", async () => {
+    const ticket = await saveDetectedTicket({
+      instanceUrl: "https://redmine.example.com",
+      issueId: 126,
+      subject: "Clear me",
+      url: "https://redmine.example.com/issues/126",
+    });
+    await saveNote(ticket.id, {
+      body: "Clear this note",
+      category: "Note",
+      pinned: false,
+    });
+    await createTodo({ title: "Clear this to-do", description: "" });
+    expect(extensionStorage.size).toBeGreaterThan(0);
+
+    await clearWorkspace();
+
+    await expect(db.tickets.count()).resolves.toBe(0);
+    await expect(db.notes.count()).resolves.toBe(0);
+    await expect(db.workLogs.count()).resolves.toBe(0);
+    await expect(db.todos.count()).resolves.toBe(0);
+    expect(extensionStorage.size).toBe(0);
   });
 });
