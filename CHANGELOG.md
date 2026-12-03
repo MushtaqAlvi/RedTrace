@@ -2,7 +2,19 @@
 
 All notable changes to RedTrace are documented here.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-03
+
+### Added
+
+- Dedicated to-do list with local create, edit, completion, and delete actions.
+- Saved-issue create, edit, and delete controls in the dashboard.
+- Separate Notes filters for note text and ticket ID.
+
+### Changed
+
+- Redmine issue detection is now read-only; an issue is saved only after the user adds it or records private work against it.
+- Preserved existing IndexedDB stores through a non-destructive schema upgrade, with an extension-storage recovery snapshot.
+- Reworked the dashboard into focused view modules with responsive, fixed-header issue results.
 
 ## [0.1.1] - 2026-12-03
 

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A local-first <strong>Redmine browser extension</strong> for private issue notes, personal status, and activity tracking in Chrome, Edge, and Firefox.
+  A local-first <strong>Redmine browser extension</strong> for private issue notes, personal status, activity tracking, and to-do lists in Chrome, Edge, and Firefox.
 </p>
 
 <p align="center">
@@ -14,13 +14,13 @@
 
 ## Private Redmine issue tracking in your browser
 
-RedTrace gives Redmine users a private, local-first workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides a searchable, cross-issue view and portable exports.
+RedTrace gives Redmine users a private, local-first workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides a searchable, cross-issue view, a private to-do list, saved-issue management, and portable exports.
 
 - **Native browser sidebar** — Chrome/Edge use the Side Panel; Firefox uses its Sidebar. RedTrace does not add an in-page panel or change Redmine HTML.
-- **Issue-aware** — reads only the issue details already visible in the current Redmine tab, including its ID, subject, project, and Redmine status.
-- **Universal workflow** — use simple statuses (`To do`, `In progress`, `Blocked`, and `Done`), notes, and activity entries for any type of work.
-- **Local by default** — personal data is stored in the browser's extension-local IndexedDB and is never posted to Redmine.
-- **Dashboard and exports** — open the full dashboard from the sidebar, search tracked issues, and export JSON or Excel backups.
+- **Issue-aware, never automatic** — reads only the issue details already visible in the current Redmine tab. An issue is saved only when you add it, save a note, change its personal status, or record activity.
+- **Universal workflow** — use simple statuses (`To do`, `In progress`, `Blocked`, and `Done`), notes, activities, and a private to-do list for any type of work.
+- **Local by default** — personal data is stored in the browser's extension-local IndexedDB, protected by a local recovery snapshot, and is never posted to Redmine.
+- **Dashboard and exports** — search notes by text or ticket ID, manage saved issues, and export JSON or Excel backups.
 
 ## Why use RedTrace?
 
@@ -43,7 +43,8 @@ The extension uses a lightweight content script only to read the visible informa
 
 1. Open a Redmine issue (`/issues/:id`) in a browser tab.
 2. Click the RedTrace extension button to open the browser sidebar.
-3. Add notes or activity and optionally open the full dashboard from the sidebar.
+3. Select **Add issue**, add a note, change your personal status, or record activity to save the issue locally.
+4. Open the full dashboard from the sidebar to manage saved issues, search notes, and maintain your private to-do list.
 
 If the current tab is not a Redmine issue, the sidebar shows a short explanation and a dashboard link.
 
