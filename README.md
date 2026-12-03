@@ -8,6 +8,10 @@
   A local-first <strong>Redmine browser extension</strong> for private issue notes, personal status, and activity tracking in Chrome, Edge, and Firefox.
 </p>
 
+<p align="center">
+  <a href="https://mushtaqalvi.github.io/RedTrace/">Project website</a> · <a href="https://github.com/MushtaqAlvi/RedTrace/releases">Releases</a> · <a href="https://github.com/MushtaqAlvi/RedTrace/issues">Report an issue</a>
+</p>
+
 ## Private Redmine issue tracking in your browser
 
 RedTrace gives Redmine users a private, local-first workspace without modifying the Redmine portal. Open a Redmine issue, select the RedTrace extension button, and use the browser-native sidebar to keep personal notes, a simple status, and activity entries. The dashboard provides a searchable, cross-issue view and portable exports.
@@ -56,6 +60,12 @@ The browser-native sidebar keeps issue notes, personal status, and activity alon
 The dashboard provides a searchable, cross-issue overview of locally tracked work and export options.
 
 ![RedTrace dashboard](Screenshots/Dashboard.png)
+
+## Project website
+
+The public project website is published at [mushtaqalvi.github.io/RedTrace](https://mushtaqalvi.github.io/RedTrace/). Its source is in [`site/`](site/), with SEO metadata, structured software data, a sitemap, and crawler rules included.
+
+The **Deploy GitHub Pages** workflow automatically publishes changes to the website or screenshots after they reach `main`. Before the first deployment, select **GitHub Actions** as the publishing source in the repository’s **Settings → Pages** page.
 
 ## Build and install
 
@@ -108,14 +118,14 @@ The release workflow builds both browser packages and attaches them to the GitHu
 
 ## Project structure
 
-| Path | Purpose |
-| --- | --- |
-| `entrypoints/sidepanel/` | Cross-browser native sidebar UI |
-| `entrypoints/content.tsx` | Read-only Redmine issue detector; no UI injection |
-| `entrypoints/dashboard/` | Separate full-page dashboard |
-| `entrypoints/background.ts` | Browser sidebar activation and issue hand-off |
-| `utils/` | IndexedDB, backup/export, and defensive Redmine extraction |
-| `tests/` | Automated tests and DOM fixtures |
+| Path                        | Purpose                                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| `entrypoints/sidepanel/`    | Cross-browser native sidebar UI                            |
+| `entrypoints/content.tsx`   | Read-only Redmine issue detector; no UI injection          |
+| `entrypoints/dashboard/`    | Separate full-page dashboard                               |
+| `entrypoints/background.ts` | Browser sidebar activation and issue hand-off              |
+| `utils/`                    | IndexedDB, backup/export, and defensive Redmine extraction |
+| `tests/`                    | Automated tests and DOM fixtures                           |
 
 ## Contributing
 
