@@ -430,6 +430,136 @@ button:hover {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.note-actions,
+.markdown-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.secondary-button {
+  padding: 8px 11px;
+  color: #27415e;
+  background: #edf2f8;
+  border: 1px solid #d4deec;
+  border-radius: 6px;
+}
+.markdown-editor {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+.markdown-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.markdown-toolbar button {
+  min-width: 2rem;
+  padding: 5px 7px;
+  color: #27415e;
+  font-size: 11px;
+  font-weight: 700;
+  background: #edf2f8;
+  border: 1px solid #d4deec;
+  border-radius: 5px;
+}
+.markdown-input {
+  min-height: 130px;
+}
+.markdown-preview {
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #d9e2ee;
+  border-radius: 6px;
+}
+.markdown-preview-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.markdown-content {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.markdown-content > :first-child {
+  margin-top: 0;
+}
+.markdown-content > :last-child {
+  margin-bottom: 0;
+}
+.markdown-content p {
+  margin: 0.6em 0;
+}
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  margin: 0.7em 0 0.4em;
+  line-height: 1.2;
+}
+.markdown-content h1 {
+  font-size: 1.45em;
+}
+.markdown-content h2 {
+  font-size: 1.25em;
+}
+.markdown-content h3 {
+  font-size: 1.1em;
+}
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.6em 0;
+  padding-left: 1.4rem;
+}
+.markdown-content blockquote {
+  margin: 0.6em 0;
+  padding-left: 0.75rem;
+  color: #526276;
+  border-left: 3px solid #9cb8e8;
+}
+.markdown-content code {
+  padding: 0.1em 0.3em;
+  background: #e9eef6;
+  border-radius: 3px;
+}
+.markdown-content a {
+  color: #2463bf;
+  text-decoration: underline;
+}
+.markdown-color-red {
+  color: #c62828;
+}
+.markdown-color-blue {
+  color: #1d5fbf;
+}
+.markdown-color-green {
+  color: #237643;
+}
+.markdown-color-orange {
+  color: #b85c00;
+}
+.markdown-color-purple {
+  color: #7c3eb3;
+}
+.markdown-size-small {
+  font-size: 0.8em;
+}
+.markdown-size-large {
+  font-size: 1.3em;
+}
+.markdown-align-left {
+  text-align: left;
+}
+.markdown-align-center {
+  text-align: center;
+}
+.markdown-align-right {
+  text-align: right;
+}
 
 .todo-workspace {
   display: grid;

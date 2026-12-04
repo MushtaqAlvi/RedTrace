@@ -1,7 +1,14 @@
+import { markdownEditor } from "../../../components/markdown-editor";
 import { el } from "../../../utils/dom";
+import { renderMarkdown } from "../../../utils/markdown";
+import { deleteNote, saveNote } from "../../../utils/services";
 import type { Note, Ticket } from "../../../utils/types";
 
-export function notesView(notes: Note[], tickets: Ticket[]) {
+export function notesView(
+  notes: Note[],
+  tickets: Ticket[],
+  refresh: () => Promise<void>,
+) {
   const ticketNames = new Map(
     tickets.map((ticket) => [
       ticket.id,
@@ -37,7 +44,11 @@ export function notesView(notes: Note[], tickets: Ticket[]) {
     list.replaceChildren(
       ...(matches.length
         ? matches.map((note) =>
-            noteCard(note, ticketNames.get(note.ticketId) || "Removed issue"),
+            noteCard(
+              note,
+              ticketNames.get(note.ticketId) || "Removed issue",
+              refresh,
+            ),
           )
         : [
             el("p", {
@@ -61,13 +72,52 @@ export function notesView(notes: Note[], tickets: Ticket[]) {
   );
 }
 
-function noteCard(note: Note, ticketName: string) {
+function noteCard(
+  note: Note,
+  ticketName: string,
+  refresh: () => Promise<void>,
+) {
+  const editor = markdownEditor({
+    initialValue: note.body,
+    saveLabel: "Save changes",
+    onSave: async (body) => {
+      await saveNote(
+        note.ticketId,
+        { body, category: note.category, pinned: note.pinned },
+        note.id,
+      );
+      await refresh();
+    },
+  });
   return el(
     "article",
     { className: "note" },
     el("small", {
       text: `${ticketName} - ${note.category} - ${new Date(note.updatedAt).toLocaleString()}`,
     }),
-    el("p", { text: note.body }),
+    renderMarkdown(note.body),
+    el(
+      "div",
+      { className: "note-actions" },
+      el(
+        "details",
+        { className: "edit-details" },
+        el("summary", { text: "Edit" }),
+        editor,
+      ),
+      el(
+        "button",
+        {
+          className: "danger-button",
+          type: "button",
+          onClick: async () => {
+            if (!window.confirm("Delete this private note?")) return;
+            await deleteNote(note.id);
+            await refresh();
+          },
+        },
+        "Delete",
+      ),
+    ),
   );
 }

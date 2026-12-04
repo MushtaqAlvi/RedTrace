@@ -120,7 +120,7 @@ function viewContent(
   const refresh = async () => renderApp();
   if (view === "tickets") return issuesView(tickets, refresh);
   if (view === "activity") return activityView(logs, tickets);
-  if (view === "notes") return notesView(notes, tickets);
+  if (view === "notes") return notesView(notes, tickets, refresh);
   if (view === "todos") return todosView(todos, refresh);
   if (view === "backup") return backupView();
   return overviewView(tickets, logs, notes, todos);

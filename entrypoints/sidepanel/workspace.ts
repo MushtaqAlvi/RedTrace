@@ -1,8 +1,11 @@
+import { markdownEditor } from "../../components/markdown-editor";
 import { db } from "../../utils/db";
 import { el } from "../../utils/dom";
+import { renderMarkdown } from "../../utils/markdown";
 import {
   addWorkLog,
   changeTicketStatus,
+  deleteNote,
   getSavedTicket,
   saveDetectedTicket,
   saveNote,
@@ -11,6 +14,7 @@ import {
   ACTIVITY_TYPES,
   PERSONAL_STATUSES,
   type ExtractedTicket,
+  type Note,
   type PersonalStatus,
   type Ticket,
 } from "../../utils/types";
@@ -18,6 +22,7 @@ import {
 type PanelTab = "overview" | "notes" | "activity";
 
 let tab: PanelTab = "overview";
+let editingNoteId: string | undefined;
 
 export async function renderPanel(
   source: ExtractedTicket | undefined,
@@ -220,38 +225,39 @@ function overview(
 function notesTab(
   source: ExtractedTicket,
   saved: Ticket | undefined,
-  notes: { id: string; body: string; category: string; updatedAt: string }[],
+  notes: Note[],
   refresh: () => Promise<void>,
 ) {
-  const textarea = el("textarea", {
-    placeholder: "Write a private note",
-  }) as HTMLTextAreaElement;
-  const save = async () => {
-    const body = textarea.value.trim();
-    if (!body) return;
-    const ticket = saved ?? (await saveDetectedTicket(source));
-    await saveNote(ticket.id, { body, category: "Note", pinned: false });
-    await refresh();
-  };
-  const content = el(
-    "section",
-    { className: "panel-content" },
-    textarea,
-    el(
-      "button",
-      {
-        className: "primary-button full-width",
-        type: "button",
-        onClick: () => void save(),
-      },
-      "Save note",
-    ),
-  );
+  const activeNote = notes.find((note) => note.id === editingNoteId);
+  const content = el("section", { className: "panel-content" });
+  const editor = markdownEditor({
+    initialValue: activeNote?.body,
+    saveLabel: activeNote ? "Save changes" : "Save note",
+    onSave: async (body) => {
+      const ticket = saved ?? (await saveDetectedTicket(source));
+      await saveNote(
+        ticket.id,
+        {
+          body,
+          category: activeNote?.category ?? "Note",
+          pinned: activeNote?.pinned ?? false,
+        },
+        activeNote?.id,
+      );
+      editingNoteId = undefined;
+      await refresh();
+    },
+    onCancel: activeNote
+      ? () => {
+          editingNoteId = undefined;
+          void refresh();
+        }
+      : undefined,
+  });
+  content.append(editor);
   if (notes.length) {
     const list = el("div", { className: "item-list" });
-    notes.forEach((note) =>
-      list.append(noteCard(note.category, note.updatedAt, note.body)),
-    );
+    notes.forEach((note) => list.append(noteCard(note, refresh)));
     content.append(list);
   } else
     content.append(
@@ -323,7 +329,7 @@ function activityTab(
     const list = el("div", { className: "item-list" });
     logs.forEach((log) =>
       list.append(
-        noteCard(
+        activityCard(
           log.activityType,
           `${new Date(log.occurredAt).toLocaleString()} - ${log.minutes} min`,
           log.description,
@@ -341,12 +347,53 @@ function activityTab(
   return content;
 }
 
-function noteCard(label: string, timestamp: string, body: string) {
+function activityCard(label: string, timestamp: string, body: string) {
   return el(
     "article",
     { className: "item-card" },
     el("small", { text: `${label} - ${timestamp}` }),
     el("p", { text: body }),
+  );
+}
+
+function noteCard(note: Note, refresh: () => Promise<void>) {
+  return el(
+    "article",
+    { className: "item-card" },
+    el("small", {
+      text: `${note.category} - ${new Date(note.updatedAt).toLocaleString()}`,
+    }),
+    renderMarkdown(note.body),
+    el(
+      "div",
+      { className: "note-actions" },
+      el(
+        "button",
+        {
+          className: "secondary-button",
+          type: "button",
+          onClick: () => {
+            editingNoteId = note.id;
+            void refresh();
+          },
+        },
+        "Edit",
+      ),
+      el(
+        "button",
+        {
+          className: "danger-button",
+          type: "button",
+          onClick: async () => {
+            if (!window.confirm("Delete this private note?")) return;
+            await deleteNote(note.id);
+            if (editingNoteId === note.id) editingNoteId = undefined;
+            await refresh();
+          },
+        },
+        "Delete",
+      ),
+    ),
   );
 }
 

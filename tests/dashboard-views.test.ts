@@ -90,7 +90,7 @@ describe("dashboard filters", () => {
         updatedAt: "2026-01-01T00:00:00.000Z",
       },
     ];
-    const view = notesView(notes, [first, second]);
+    const view = notesView(notes, [first, second], async () => undefined);
     document.body.append(view);
     const inputs = [...view.querySelectorAll<HTMLInputElement>("input")];
     const text = inputs[0]!;

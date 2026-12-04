@@ -9,6 +9,7 @@ import {
   clearWorkspace,
   deleteTicket,
   deleteTickets,
+  deleteNote,
   deleteTodo,
   saveDetectedTicket,
   saveNote,
@@ -123,6 +124,30 @@ describe("workspace data operations", () => {
     expect(completed.completed).toBe(true);
     await deleteTodo(todo.id);
     await expect(db.todos.get(todo.id)).resolves.toBeUndefined();
+  });
+
+  it("edits and deletes an individual private note", async () => {
+    const ticket = await createTicket({
+      instanceUrl: "https://redmine.example.com",
+      issueId: 150,
+      subject: "Note editing",
+      url: "https://redmine.example.com/issues/150",
+      personalStatus: "To do",
+      tags: [],
+    });
+    const note = await saveNote(ticket.id, {
+      body: "Original note",
+      category: "Note",
+      pinned: false,
+    });
+    const updated = await saveNote(
+      ticket.id,
+      { body: "**Updated** note", category: "Note", pinned: false },
+      note.id,
+    );
+    expect(updated).toMatchObject({ id: note.id, body: "**Updated** note" });
+    await deleteNote(note.id);
+    await expect(db.notes.get(note.id)).resolves.toBeUndefined();
   });
 
   it("bulk deletes selected issues with their linked notes and activity", async () => {
